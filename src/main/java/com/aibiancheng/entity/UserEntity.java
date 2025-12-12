@@ -16,6 +16,9 @@ public class UserEntity implements Serializable {
     /** 昵称 */
     private String nickName;
 
+    /** 用户名 */
+    private String userName;
+
     /** 用户邮箱 */
     private String userEmail;
 
@@ -60,6 +63,14 @@ public class UserEntity implements Serializable {
 
     public void setNickName(String nickName) {
         this.nickName = nickName;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
     public String getUserEmail() {
@@ -147,6 +158,7 @@ public class UserEntity implements Serializable {
         return "UserEntity{" +
                 "id=" + id +
                 ", nickName='" + nickName + '\'' +
+                ", userName='" + userName + '\'' +
                 ", userEmail='" + userEmail + '\'' +
                 ", userPhone='" + userPhone + '\'' +
                 ", userAddress='" + userAddress + '\'' +
