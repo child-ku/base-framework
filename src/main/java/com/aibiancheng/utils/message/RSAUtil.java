@@ -1,7 +1,7 @@
 package com.aibiancheng.utils.message;
 
-import com.sun.org.apache.xml.internal.security.exceptions.Base64DecodingException;
-import com.sun.org.apache.xml.internal.security.utils.Base64;
+import org.apache.xml.security.exceptions.Base64DecodingException;
+import org.apache.xml.security.utils.Base64;
 
 import javax.crypto.Cipher;
 import java.security.*;
@@ -231,9 +231,9 @@ public class RSAUtil {
                 + "s8Zqt9218PZU";
         String ming = "abc";
         //用公钥加密
-        String mi = RSAUtil.encryptByPublicKey(ming, (RSAPublicKey) RSAUtil.getPublicKey(Base64.decode(pubKey)));
+        String mi = RSAUtil.encryptByPublicKey(ming, (RSAPublicKey) RSAUtil.getPublicKey(Base64.staticDecode(pubKey)));
         System.out.println("mi : " + mi);
         //用私钥解密
-        System.out.println("ming : " + RSAUtil.decryptByPrivateKey(mi, (RSAPrivateKey) RSAUtil.getPrivateKey(Base64.decode(priKey))));
+        System.out.println("ming : " + RSAUtil.decryptByPrivateKey(mi, (RSAPrivateKey) RSAUtil.getPrivateKey(Base64.staticDecode(priKey))));
     }
 }
