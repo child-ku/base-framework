@@ -1,7 +1,6 @@
 package com.aibiancheng.utils.message;
 
-import com.sun.org.apache.xml.internal.security.exceptions.Base64DecodingException;
-import com.sun.org.apache.xml.internal.security.utils.Base64;
+import java.util.Base64;
 
 import javax.crypto.Cipher;
 import java.security.*;
@@ -40,14 +39,14 @@ public class RSAUtil {
     public static String getPublicKey() {
         Key key = (Key) keyMap.get(PUBLIC_KEY);
         byte[] bytes = key.getEncoded();
-        return Base64.encode(bytes);
+        return Base64.getEncoder().encodeToString(bytes);
     }
 
     public static String getPrivateKey() {
         Key key = (Key) keyMap.get(PRIVATE_KEY);
         byte[] bytes = key.getEncoded();
 
-        return Base64.encode(bytes);
+        return Base64.getEncoder().encodeToString(bytes);
     }
 
     // 通过公钥byte[]将公钥还原，适用于RSA算法
@@ -231,9 +230,9 @@ public class RSAUtil {
                 + "s8Zqt9218PZU";
         String ming = "abc";
         //用公钥加密
-        String mi = RSAUtil.encryptByPublicKey(ming, (RSAPublicKey) RSAUtil.getPublicKey(Base64.decode(pubKey)));
+        String mi = RSAUtil.encryptByPublicKey(ming, (RSAPublicKey) RSAUtil.getPublicKey(Base64.getDecoder().decode(pubKey)));
         System.out.println("mi : " + mi);
         //用私钥解密
-        System.out.println("ming : " + RSAUtil.decryptByPrivateKey(mi, (RSAPrivateKey) RSAUtil.getPrivateKey(Base64.decode(priKey))));
+        System.out.println("ming : " + RSAUtil.decryptByPrivateKey(mi, (RSAPrivateKey) RSAUtil.getPrivateKey(Base64.getDecoder().decode(priKey))));
     }
 }
