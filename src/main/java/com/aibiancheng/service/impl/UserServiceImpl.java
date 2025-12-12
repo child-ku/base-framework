@@ -144,7 +144,7 @@ public class UserServiceImpl implements UserService {
             }
             userLocalAuthMapper.saveBatchByEntity(userLocalAuthEntityList);
             logger.info("end add user");
-            return new RespJson(BaseAuthConstant.responseCode.SUCCESS_CODE,BaseAuthConstant.responseMessage.SUCCESS_MESSAGE);
+            return new RespJson(userEntity.getId(), BaseAuthConstant.responseCode.SUCCESS_CODE,BaseAuthConstant.responseMessage.SUCCESS_MESSAGE);
         }catch (Exception e){
             throw new CustomException(BaseAuthConstant.responseMessage.FAIL_MESSAGE);
         }

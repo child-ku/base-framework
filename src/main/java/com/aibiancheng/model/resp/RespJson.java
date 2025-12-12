@@ -11,9 +11,17 @@ public class RespJson {
 
     private String responseMessage;
 
+    private Object data;
+
     public RespJson(){}
 
     public RespJson(String responseCode ,String responseMessage){
+        this.responseCode = responseCode;
+        this.responseMessage =responseMessage;
+    }
+
+    public RespJson(Object data, String responseCode ,String responseMessage){
+        this.data = data;
         this.responseCode = responseCode;
         this.responseMessage =responseMessage;
     }
@@ -32,6 +40,14 @@ public class RespJson {
 
     public void setResponseMessage(String responseMessage) {
         this.responseMessage = responseMessage;
+    }
+
+    public Object getData() {
+        return data;
+    }
+
+    public void setData(Object data) {
+        this.data = data;
     }
 
 }
