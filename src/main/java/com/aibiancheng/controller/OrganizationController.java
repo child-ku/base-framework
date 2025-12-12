@@ -37,27 +37,27 @@ public class OrganizationController extends AbstractController{
     @RequiresPermissions("sys:organization:edit")
     @RequestMapping(value = "/editOrganization" ,method = RequestMethod.POST)
     public RespJson editOrganization(){
-
+        return new RespJson();
     }
 
     @LogAnnotation(module = "组织管理" ,method = LogEnum.DEL ,logDesc = "删除组织")
     @RequiresPermissions("sys:organization:delete")
     @RequestMapping(value = "/editOrganization" ,method = RequestMethod.POST)
     public RespJson deleteOrganization(){
-
+        return new RespJson();
     }
 
     @LogAnnotation(module = "组织管理" ,method = LogEnum.SELECT ,logDesc = "查看组织列表")
     @RequiresPermissions("sys:organization:list")
     @RequestMapping(value = "/viewOrganizationList" ,method = RequestMethod.GET)
     public RespJson viewOrganizationList(){
-
+        return new RespJson();
     }
 
     @LogAnnotation(module = "组织管理" ,method = LogEnum.SELECT ,logDesc = "查看组织详情")
     @RequiresPermissions("sys:organization:detail")
     @RequestMapping(value = "/viewOrganizationDetail" ,method = RequestMethod.GET)
     public RespJson viewOrganizationDetail(){
-
+        return new RespJson();
     }
 }
