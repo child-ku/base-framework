@@ -11,6 +11,7 @@ import com.aibiancheng.model.resp.RespJson;
 import com.aibiancheng.model.resp.RespJsonData;
 import com.aibiancheng.model.resp.RespJsonPageData;
 import com.aibiancheng.service.UserService;
+import com.aibiancheng.service.OrganizationUserService;
 import com.aibiancheng.utils.BaseAuthConstant;
 import com.aibiancheng.utils.business.ConverUtil;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
@@ -33,6 +34,9 @@ public class UserController extends AbstractController{
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private OrganizationUserService organizationUserService;
 
 
 
@@ -98,7 +102,29 @@ public class UserController extends AbstractController{
         if(userId == getUserId()){
            return new RespJson(BaseAuthConstant.responseCode.FAIL_CODE,"不能删除自己");
         }
+
         return userService.deleteUser(userId);
+    }
+
+    /**
+     * 创建员工并关联到机构
+     * @param addUserBO 新增用户BO
+     * @param organizationId 组织ID
+     * @return
+     */
+    @LogAnnotation(module = "用户管理" ,method = LogEnum.ADD ,logDesc = "创建员工并关联到机构")
+    @RequiresPermissions("sys:user:add")
+    @RequestMapping(value = "/addEmployee",method = RequestMethod.POST)
+    public RespJson addEmployee(@RequestBody AddUserBO addUserBO, @RequestParam Long organizationId) {
+
+        // 创建用户
+        RespJson respJson = userService.addUser(addUserBO);
+        if(respJson.getCode() == BaseAuthConstant.responseCode.SUCCESS_CODE){
+            // 绑定组织和用户
+            Long userId = (Long) respJson.getData();
+            organizationUserService.bindOrganizationUser(organizationId, userId);
+        }
+        return respJson;
     }
 
 
